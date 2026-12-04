@@ -1,3 +1,5 @@
+import { EmptyState } from "@/components/common/EmptyState";
+import { IconButton } from "@/components/common/IconButton";
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { UserPlus, Pencil } from "lucide-react";
@@ -67,9 +69,10 @@ export function Profissionais() {
         </select>
       </div>
       {!filtered.length && (
-        <p className="rounded-xl border bg-card p-6 text-muted-foreground">
-          Nenhum profissional encontrado.
-        </p>
+        <EmptyState
+          title="Nenhum profissional encontrado."
+          description="Ajuste os filtros ou cadastre um profissional para organizar sua equipe."
+        />
       )}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((p) => (
@@ -95,7 +98,9 @@ export function Profissionais() {
                 : "Nenhum serviço vinculado"}
             </p>
             {canManageCatalog && (
-              <Button
+              <IconButton
+                icon={Pencil}
+                label={`Editar profissional ${p.name}`}
                 className="mt-4"
                 variant="outline"
                 onClick={() => {
@@ -103,9 +108,7 @@ export function Profissionais() {
                   setOpen(true);
                   setMessage("");
                 }}
-              >
-                <Pencil className="h-4 w-4" /> Editar
-              </Button>
+              />
             )}
           </article>
         ))}

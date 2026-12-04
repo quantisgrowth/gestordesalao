@@ -11,12 +11,12 @@ export function Logo({
     <span
       className={cn(
         "inline-flex shrink-0 items-center gap-2 font-display font-bold",
-        tone === "light" ? "text-primary-foreground" : "text-foreground",
+        tone === "light" ? "text-sidebar-foreground" : "text-foreground",
         className,
       )}
     >
       <span
-        className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mint text-mint-foreground"
+        className="grid h-9 w-9 shrink-0 place-items-center rounded-[14px] bg-primary text-primary-foreground"
         aria-hidden="true"
       >
         <svg viewBox="0 0 40 40" className="h-8 w-8" fill="currentColor">
@@ -24,7 +24,7 @@ export function Logo({
             x="20"
             y="26"
             textAnchor="middle"
-            fontFamily="-apple-system, BlinkMacSystemFont, sans-serif"
+            fontFamily="Archivo, sans-serif"
             fontSize="17"
             fontWeight="700"
             letterSpacing="-1"

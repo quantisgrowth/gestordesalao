@@ -96,7 +96,7 @@ export function useAuth() {
 export function AccessMessage({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-lg flex-col items-center justify-center gap-4 px-6 text-center">
-      <h1 className="text-2xl font-semibold">{title}</h1>
+      <h1 className="text-3xl font-semibold leading-tight">{title}</h1>
       {children}
     </div>
   );

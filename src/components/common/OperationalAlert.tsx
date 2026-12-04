@@ -11,7 +11,7 @@ export function OperationalAlert() {
   if (!appointmentsNeedingAttention.length) return null;
   return (
     <aside
-      className="mb-6 rounded-2xl border border-forest/30 bg-accent p-4 text-accent-foreground"
+      className="mb-6 rounded-2xl border border-warning/30 bg-warning-surface p-4 text-warning"
       aria-label="Reservas que precisam de atenção"
     >
       <p className="flex items-center gap-2 font-semibold">

@@ -1,7 +1,18 @@
+import { EmptyState } from "@/components/common/EmptyState";
+import { IconButton } from "@/components/common/IconButton";
 import { useDeferredValue, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { UserPlus } from "lucide-react";
+import {
+  UserPlus,
+  Pencil,
+  History,
+  ChevronLeft,
+  ChevronRight,
+  Save,
+  X,
+  LoaderCircle,
+} from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useOrganization } from "@/components/layout/OrganizationProvider";
 import { PageHeader } from "@/components/common/PageHeader";
@@ -112,7 +123,11 @@ export function Clientes() {
         ) : (
           <>
             {!list.data?.customers.length && (
-              <p className="py-4 text-sm text-muted-foreground">Nenhum cliente encontrado.</p>
+              <EmptyState
+                compact
+                title="Nenhum cliente encontrado."
+                description="Busque por nome ou telefone ou cadastre um cliente."
+              />
             )}
             <ul className="divide-y">
               {list.data?.customers.map((c) => (
@@ -121,19 +136,21 @@ export function Clientes() {
                     <h2 className="font-medium">{c.display_name}</h2>
                     <p className="text-sm text-muted-foreground">{c.phone_e164}</p>
                   </div>
-                  <Button
-                    variant="outline"
+                  <IconButton
+                    icon={Pencil}
+                    label={`Editar cliente ${c.display_name}`}
                     onClick={() => {
                       setSelected(c);
                       setEditing(true);
                       setMessage("");
                     }}
-                  >
-                    Editar
-                  </Button>
-                  <Button variant="ghost" onClick={() => setHistory(c)}>
-                    Histórico
-                  </Button>
+                  />
+                  <IconButton
+                    icon={History}
+                    label={`Histórico de ${c.display_name}`}
+                    variant="ghost"
+                    onClick={() => setHistory(c)}
+                  />
                 </li>
               ))}
             </ul>
@@ -142,20 +159,18 @@ export function Clientes() {
                 {list.data?.total ?? 0} cliente(s) · Página {page + 1}
               </p>
               <div className="flex gap-2">
-                <Button
-                  variant="outline"
+                <IconButton
+                  icon={ChevronLeft}
+                  label="Página anterior"
                   disabled={page === 0 || list.isFetching}
                   onClick={() => setPage((current) => current - 1)}
-                >
-                  Anterior
-                </Button>
-                <Button
-                  variant="outline"
+                />
+                <IconButton
+                  icon={ChevronRight}
+                  label="Próxima página"
                   disabled={(page + 1) * 50 >= (list.data?.total ?? 0) || list.isFetching}
                   onClick={() => setPage((current) => current + 1)}
-                >
-                  Próxima
-                </Button>
+                />
               </div>
             </div>
           </>
@@ -288,11 +303,29 @@ export function CustomerEditor({
           )}
           <SaveFeedback error={action.error} />
           <div className="flex justify-end gap-2">
-            <Button type="button" variant="outline" disabled={action.pending} onClick={onClose}>
-              Cancelar
+            <Button
+              type="button"
+              size="icon"
+              variant="outline"
+              aria-label="Cancelar edição"
+              title="Cancelar edição"
+              disabled={action.pending}
+              onClick={onClose}
+            >
+              <X aria-hidden="true" />
             </Button>
-            <Button type="submit" disabled={action.pending || !canManageCustomers}>
-              {action.pending ? "Salvando…" : "Salvar cliente"}
+            <Button
+              type="submit"
+              size="icon"
+              aria-label={action.pending ? "Salvando cliente" : "Salvar cliente"}
+              title="Salvar cliente"
+              disabled={action.pending || !canManageCustomers}
+            >
+              {action.pending ? (
+                <LoaderCircle aria-hidden="true" className="animate-spin" />
+              ) : (
+                <Save aria-hidden="true" />
+              )}
             </Button>
           </div>
         </form>

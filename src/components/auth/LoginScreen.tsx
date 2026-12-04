@@ -51,16 +51,22 @@ export function LoginScreen({ admin = false }: { admin?: boolean }) {
     !auth.isAdmin;
   return (
     <div className="grid min-h-screen md:grid-cols-2">
-      <div className="hidden bg-hero p-12 text-primary-foreground md:flex md:flex-col md:justify-between">
+      <div className="hidden bg-hero p-12 text-hero-foreground md:flex md:flex-col md:justify-between">
         <Logo tone="light" />
         <h2 className="max-w-sm text-4xl font-bold leading-tight">
           {admin ? (
             <>
-              Administração da <span className="text-mint">plataforma.</span>
+              Administração da{" "}
+              <span className="text-hero-foreground underline decoration-sidebar-ring underline-offset-8">
+                plataforma.
+              </span>
             </>
           ) : (
             <>
-              Seu negócio no <span className="text-mint">ritmo certo.</span>
+              Seu negócio no{" "}
+              <span className="text-hero-foreground underline decoration-sidebar-ring underline-offset-8">
+                ritmo certo.
+              </span>
             </>
           )}
         </h2>

@@ -1,3 +1,4 @@
+import { EmptyState } from "@/components/common/EmptyState";
 import { createFileRoute } from "@tanstack/react-router";
 import { UserPlus, Monitor } from "lucide-react";
 import { PageHeader } from "@/components/common/PageHeader";
@@ -43,7 +44,11 @@ function Fila() {
           </p>
           <Panel>
             {!queue.length && (
-              <p className="py-4 text-sm text-muted-foreground">Nenhum cliente na fila.</p>
+              <EmptyState
+                compact
+                title="Nenhum cliente na fila."
+                description="Os registros de chegada deste estabelecimento aparecerão aqui."
+              />
             )}
             <ol className="space-y-3">
               {queue.map((entry) => (

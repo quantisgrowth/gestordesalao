@@ -50,7 +50,7 @@ const benefits = [
 function Landing() {
   return (
     <div className="min-h-screen bg-background">
-      <section className="bg-hero text-primary-foreground">
+      <section className="bg-hero text-hero-foreground">
         <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
           <Logo tone="light" />
           <Button asChild variant="mint">
@@ -59,11 +59,11 @@ function Landing() {
         </header>
         <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-20 pt-12 sm:px-6 md:grid-cols-2 md:items-center md:pt-20">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-mint/30 px-3 py-1 text-sm text-mint">
+            <span className="inline-flex items-center gap-2 rounded-full border border-sidebar-border px-3 py-1 text-sm text-hero-foreground">
               <Sparkles className="h-4 w-4" /> Para barbearias, salões e autônomos
             </span>
             <h1 className="mt-6 text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
-              Seu negócio no <span className="text-mint">ritmo certo.</span>
+              Seu negócio no <span className="text-hero-foreground">ritmo certo.</span>
             </h1>
             <p className="mt-5 max-w-md text-lg opacity-80">
               Agenda, fila de atendimento e equipe organizadas em um lugar simples de usar.
@@ -76,7 +76,7 @@ function Landing() {
                 asChild
                 size="xl"
                 variant="ghost"
-                className="hover:bg-sidebar-accent hover:text-primary-foreground"
+                className="hover:bg-sidebar-accent hover:text-hero-foreground"
               >
                 <Link to="/aplicativos">Ver aplicativos</Link>
               </Button>
@@ -91,7 +91,7 @@ function Landing() {
                 ["10:30", "Escova"],
               ].map(([t, s]) => (
                 <div key={t} className="flex items-center gap-4 rounded-xl bg-primary p-4">
-                  <span className="flex items-center gap-1 font-display text-mint">
+                  <span className="flex items-center gap-1 font-display text-hero-foreground">
                     <Clock className="h-4 w-4" />
                     {t}
                   </span>

@@ -87,7 +87,11 @@ Esses testes Eles não substituem testes autenticados de isolamento entre duas e
 
 ## Tipografia
 
-Fonte de sistema com prioridade para `-apple-system` / `BlinkMacSystemFont` (San Francisco em dispositivos Apple) e alternativas nativas em Windows e Android. Títulos e corpo usam a mesma família. Não há download de fontes da Apple nem dependência de Google Fonts.
+O padrão visual usa Source Serif 4 nos títulos e Archivo nos textos/controles, carregadas por stylesheet do Google Fonts com `display=swap` e fontes alternativas locais. Paleta marfim, creme, carvão e bordô, superfícies planas e bordas finas. A configuração anterior com fontes Apple foi substituída por decisão de identidade visual.
+
+A base de temas (`brand-theme.ts` e `BrandThemeScope`) valida cores/fontes permitidas e aplica estilos dentro da empresa selecionada. Diálogos e os demais portais compartilhados recebem o contexto. Ela não grava em `documentElement` ou `localStorage` e descarta configuração de outra empresa. O ADMIN e os acessos genéricos continuam no tema padrão.
+
+Esta entrega prepara o mecanismo visual: persistência, upload de marca, permissões por plano, rascunho/publicação, domínio e personalização no ADMIN ainda pertencem ao pacote white label. Nenhum formulário apresenta salvamento fictício.
 
 ## Lovable
 

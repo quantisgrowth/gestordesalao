@@ -10,7 +10,10 @@ export function SaveFeedback({ error, message }: { error?: string; message?: str
         </p>
       )}
       {message && (
-        <p role="status" className="mb-4 rounded-xl bg-accent p-3 text-sm text-accent-foreground">
+        <p
+          role="status"
+          className="mb-4 rounded-xl border border-success/20 bg-success-surface p-3 text-sm text-success"
+        >
           {message}
         </p>
       )}

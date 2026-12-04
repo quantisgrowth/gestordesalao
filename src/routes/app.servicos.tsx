@@ -1,3 +1,5 @@
+import { EmptyState } from "@/components/common/EmptyState";
+import { IconButton } from "@/components/common/IconButton";
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Clock, Plus, Pencil } from "lucide-react";
@@ -68,7 +70,11 @@ export function Servicos() {
       </div>
       <Panel>
         {!filtered.length && (
-          <p className="py-4 text-sm text-muted-foreground">Nenhum serviço encontrado.</p>
+          <EmptyState
+            compact
+            title="Nenhum serviço encontrado."
+            description="Ajuste os filtros ou cadastre os serviços oferecidos pelo estabelecimento."
+          />
         )}
         <ul className="divide-y">
           {filtered.map((s) => (
@@ -92,16 +98,16 @@ export function Servicos() {
               </div>
               <span className="font-semibold">{formatPrice(s.priceCents)}</span>
               {canManageCatalog && (
-                <Button
+                <IconButton
+                  icon={Pencil}
+                  label={`Editar serviço ${s.name}`}
                   variant="outline"
                   onClick={() => {
                     setSelected(s);
                     setOpen(true);
                     setMessage("");
                   }}
-                >
-                  <Pencil className="h-4 w-4" /> Editar
-                </Button>
+                />
               )}
             </li>
           ))}

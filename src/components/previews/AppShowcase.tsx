@@ -240,7 +240,7 @@ function ClientApp() {
       {screen === "perfil" && (
         <div className="mt-5 space-y-4">
           <MiniCard>
-            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-mint font-display font-bold">
+            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-mint text-mint-foreground font-display font-bold">
               {demoClientProfile.initials}
             </span>
             <p className="mt-3 font-semibold">{demoClientProfile.name}</p>
@@ -370,7 +370,7 @@ function ManagerApp() {
           {professionals.map((professional) => (
             <MiniCard key={professional.id}>
               <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-mint text-xs font-bold">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-mint text-mint-foreground text-xs font-bold">
                   {professional.initials}
                 </span>
                 <div>

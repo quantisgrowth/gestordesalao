@@ -14,11 +14,11 @@ export function PlatformShell() {
     <RequireAuth admin>
       <PlatformProvider>
         <div className="min-h-screen bg-background md:flex">
-          <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-primary p-5 text-primary-foreground md:flex">
+          <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-sidebar p-5 text-sidebar-foreground md:flex">
             <Link to="/">
               <Logo tone="light" />
             </Link>
-            <p className="mt-8 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-mint">
+            <p className="mt-8 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sidebar-foreground">
               <ShieldCheck className="h-4 w-4" /> Admin da plataforma
             </p>
             <nav className="mt-5 space-y-2" aria-label="Administração da plataforma">
@@ -27,7 +27,7 @@ export function PlatformShell() {
                   key={to}
                   to={to}
                   activeOptions={{ exact: true }}
-                  className="flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm hover:bg-sidebar-accent data-[status=active]:bg-mint data-[status=active]:text-mint-foreground"
+                  className="flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm hover:bg-sidebar-accent data-[status=active]:bg-sidebar-primary data-[status=active]:text-sidebar-primary-foreground"
                 >
                   <Icon className="h-5 w-5" />
                   {label}

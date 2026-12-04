@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <rect width="40" height="40" rx="12" fill="#5AE5BE" />
+  <rect width="40" height="40" rx="12" fill="#832332" />
   <text
     x="20"
     y="26"
     text-anchor="middle"
-    font-family="-apple-system,BlinkMacSystemFont,Arial,sans-serif"
+    font-family="Archivo,Arial,sans-serif"
     font-size="17"
     font-weight="700"
     letter-spacing="-1"
-    fill="#17292E"
+    fill="#FDFAF2"
   >
     GS
   </text>

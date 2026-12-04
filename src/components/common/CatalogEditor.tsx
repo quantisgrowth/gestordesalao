@@ -1,3 +1,4 @@
+import { Save, X, LoaderCircle } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useOrganization } from "@/components/layout/OrganizationProvider";
 import { useRecordSave } from "@/hooks/use-record-save";
@@ -181,11 +182,29 @@ export function CatalogEditor({
           </fieldset>
           <SaveFeedback error={action.error} />
           <div className="flex justify-end gap-2">
-            <Button type="button" variant="outline" disabled={action.pending} onClick={onClose}>
-              Cancelar
+            <Button
+              type="button"
+              size="icon"
+              variant="outline"
+              aria-label="Cancelar edição"
+              title="Cancelar edição"
+              disabled={action.pending}
+              onClick={onClose}
+            >
+              <X aria-hidden="true" />
             </Button>
-            <Button type="submit" disabled={action.pending || !canManageCatalog}>
-              {action.pending ? "Salvando…" : "Salvar"}
+            <Button
+              type="submit"
+              size="icon"
+              aria-label={action.pending ? "Salvando" : "Salvar"}
+              title="Salvar"
+              disabled={action.pending || !canManageCatalog}
+            >
+              {action.pending ? (
+                <LoaderCircle aria-hidden="true" className="animate-spin" />
+              ) : (
+                <Save aria-hidden="true" />
+              )}
             </Button>
           </div>
         </form>

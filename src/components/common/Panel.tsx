@@ -13,7 +13,7 @@ export function Panel({
   action?: ReactNode;
 }) {
   return (
-    <section className={cn("rounded-2xl border bg-card p-5 shadow-card", className)}>
+    <section className={cn("rounded-[16px] border bg-card p-5", className)}>
       {title && (
         <div className="mb-4 flex items-center justify-between gap-2">
           <h2 className="text-lg font-semibold">{title}</h2>
@@ -37,7 +37,7 @@ export function StatCard({
   icon: React.ComponentType<{ className?: string }>;
 }) {
   return (
-    <div className="rounded-2xl border bg-card p-5 shadow-card">
+    <div className="rounded-[16px] border bg-card p-5">
       <div className="flex items-center justify-between">
         <span className="text-sm font-medium text-muted-foreground">{label}</span>
         <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent text-accent-foreground">
@@ -55,7 +55,7 @@ const statusStyles = {
   confirmed: "bg-accent text-accent-foreground",
   checked_in: "bg-accent text-accent-foreground",
   in_service: "bg-primary text-primary-foreground",
-  completed: "bg-secondary text-secondary-foreground",
+  completed: "bg-success-surface text-success",
   cancelled: "bg-muted text-muted-foreground",
   no_show: "bg-muted text-muted-foreground",
   waiting: "bg-accent text-accent-foreground",
@@ -64,7 +64,7 @@ const statusStyles = {
   chamando: "bg-primary text-primary-foreground",
   disponivel: "bg-accent text-accent-foreground",
   atendendo: "bg-primary text-primary-foreground",
-  pausa: "bg-muted text-muted-foreground",
+  pausa: "bg-warning-surface text-warning",
 } as const;
 const statusLabels = {
   offline: "Offline",

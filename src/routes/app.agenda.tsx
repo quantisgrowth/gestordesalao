@@ -1,3 +1,4 @@
+import { EmptyState } from "@/components/common/EmptyState";
 import { createFileRoute } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 import { PageHeader } from "@/components/common/PageHeader";
@@ -31,9 +32,10 @@ function Agenda() {
         intervalo. Novos agendamentos ainda não estão disponíveis nesta versão.
       </p>
       {!professionals.length && (
-        <p className="rounded-xl border bg-card p-6 text-muted-foreground">
-          Cadastre profissionais para visualizar a agenda.
-        </p>
+        <EmptyState
+          title="Cadastre profissionais para visualizar a agenda."
+          description="A agenda reúne os atendimentos da equipe deste estabelecimento."
+        />
       )}
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {professionals.map((p) => {

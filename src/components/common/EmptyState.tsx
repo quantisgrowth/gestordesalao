@@ -1,21 +1,28 @@
-import type { LucideIcon } from "lucide-react";
+import { Inbox } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export function EmptyState({
-  icon: Icon,
   title,
   description,
+  compact = false,
 }: {
-  icon: LucideIcon;
   title: string;
-  description: string;
+  description?: string;
+  compact?: boolean;
 }) {
   return (
-    <div className="flex flex-col items-center rounded-2xl border border-dashed bg-card px-6 py-12 text-center">
-      <span className="mb-4 grid h-12 w-12 place-items-center rounded-full bg-accent text-accent-foreground">
-        <Icon className="h-6 w-6" />
+    <div
+      role="status"
+      className={cn(
+        "flex flex-col items-center justify-center gap-3 rounded-[16px] px-5 py-8 text-center",
+        compact ? "bg-background" : "border bg-card",
+      )}
+    >
+      <span className="grid h-11 w-11 place-items-center rounded-[14px] bg-accent text-accent-foreground">
+        <Inbox className="h-5 w-5" aria-hidden="true" />
       </span>
-      <h3 className="text-lg font-semibold">{title}</h3>
-      <p className="mt-1 max-w-sm text-sm text-muted-foreground">{description}</p>
+      <p className="text-sm font-medium">{title}</p>
+      {description && <p className="max-w-sm text-sm text-muted-foreground">{description}</p>}
     </div>
   );
 }

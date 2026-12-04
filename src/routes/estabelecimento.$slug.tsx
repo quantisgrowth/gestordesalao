@@ -132,18 +132,18 @@ function DemoPublicPage() {
   const b = demoBusiness;
   return (
     <div className="min-h-screen bg-background pb-12">
-      <section className="bg-hero px-4 pb-16 pt-6 text-primary-foreground sm:px-6">
+      <section className="bg-hero px-4 pb-16 pt-6 text-hero-foreground sm:px-6">
         <div className="mx-auto max-w-3xl">
           <DemoBadge label="Estabelecimento fictício" />
           <h1 className="mt-6 text-4xl font-bold">{b.name}</h1>
           <p className="mt-2 opacity-80">{b.tagline}</p>
           <div className="mt-5 flex flex-col gap-2 text-sm opacity-90 sm:flex-row sm:gap-6">
             <span className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-mint" />
+              <MapPin className="h-4 w-4 text-hero-foreground" />
               {b.address}
             </span>
             <span className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-mint" />
+              <Clock className="h-4 w-4 text-hero-foreground" />
               {b.hours}
             </span>
           </div>
