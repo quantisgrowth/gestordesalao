@@ -25,6 +25,7 @@ import { Route as AppAplicativosRouteImport } from './routes/app.aplicativos'
 import { Route as AppClientesRouteImport } from './routes/app.clientes'
 import { Route as AppConfiguracoesRouteImport } from './routes/app.configuracoes'
 import { Route as AppFilaRouteImport } from './routes/app.fila'
+import { Route as AppHorariosRouteImport } from './routes/app.horarios'
 import { Route as AppMarcaRouteImport } from './routes/app.marca'
 import { Route as AppProfissionaisRouteImport } from './routes/app.profissionais'
 import { Route as AppServicosRouteImport } from './routes/app.servicos'
@@ -111,6 +112,11 @@ const AppFilaRoute = AppFilaRouteImport.update({
   path: '/fila',
   getParentRoute: () => AppRoute,
 } as any)
+const AppHorariosRoute = AppHorariosRouteImport.update({
+  id: '/horarios',
+  path: '/horarios',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppMarcaRoute = AppMarcaRouteImport.update({
   id: '/marca',
   path: '/marca',
@@ -152,6 +158,7 @@ export interface FileRoutesByFullPath {
   '/app/clientes': typeof AppClientesRoute
   '/app/configuracoes': typeof AppConfiguracoesRoute
   '/app/fila': typeof AppFilaRoute
+  '/app/horarios': typeof AppHorariosRoute
   '/app/marca': typeof AppMarcaRoute
   '/app/profissionais': typeof AppProfissionaisRoute
   '/app/servicos': typeof AppServicosRoute
@@ -173,6 +180,7 @@ export interface FileRoutesByTo {
   '/app/clientes': typeof AppClientesRoute
   '/app/configuracoes': typeof AppConfiguracoesRoute
   '/app/fila': typeof AppFilaRoute
+  '/app/horarios': typeof AppHorariosRoute
   '/app/marca': typeof AppMarcaRoute
   '/app/profissionais': typeof AppProfissionaisRoute
   '/app/servicos': typeof AppServicosRoute
@@ -197,6 +205,7 @@ export interface FileRoutesById {
   '/app/clientes': typeof AppClientesRoute
   '/app/configuracoes': typeof AppConfiguracoesRoute
   '/app/fila': typeof AppFilaRoute
+  '/app/horarios': typeof AppHorariosRoute
   '/app/marca': typeof AppMarcaRoute
   '/app/profissionais': typeof AppProfissionaisRoute
   '/app/servicos': typeof AppServicosRoute
@@ -222,6 +231,7 @@ export interface FileRouteTypes {
     | '/app/clientes'
     | '/app/configuracoes'
     | '/app/fila'
+    | '/app/horarios'
     | '/app/marca'
     | '/app/profissionais'
     | '/app/servicos'
@@ -243,6 +253,7 @@ export interface FileRouteTypes {
     | '/app/clientes'
     | '/app/configuracoes'
     | '/app/fila'
+    | '/app/horarios'
     | '/app/marca'
     | '/app/profissionais'
     | '/app/servicos'
@@ -266,6 +277,7 @@ export interface FileRouteTypes {
     | '/app/clientes'
     | '/app/configuracoes'
     | '/app/fila'
+    | '/app/horarios'
     | '/app/marca'
     | '/app/profissionais'
     | '/app/servicos'
@@ -401,6 +413,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppFilaRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/horarios': {
+      id: '/app/horarios'
+      path: '/horarios'
+      fullPath: '/app/horarios'
+      preLoaderRoute: typeof AppHorariosRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/marca': {
       id: '/app/marca'
       path: '/marca'
@@ -459,6 +478,7 @@ interface AppRouteChildren {
   AppClientesRoute: typeof AppClientesRoute
   AppConfiguracoesRoute: typeof AppConfiguracoesRoute
   AppFilaRoute: typeof AppFilaRoute
+  AppHorariosRoute: typeof AppHorariosRoute
   AppMarcaRoute: typeof AppMarcaRoute
   AppProfissionaisRoute: typeof AppProfissionaisRoute
   AppServicosRoute: typeof AppServicosRoute
@@ -471,6 +491,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppClientesRoute: AppClientesRoute,
   AppConfiguracoesRoute: AppConfiguracoesRoute,
   AppFilaRoute: AppFilaRoute,
+  AppHorariosRoute: AppHorariosRoute,
   AppMarcaRoute: AppMarcaRoute,
   AppProfissionaisRoute: AppProfissionaisRoute,
   AppServicosRoute: AppServicosRoute,

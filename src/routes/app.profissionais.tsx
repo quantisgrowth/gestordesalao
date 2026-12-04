@@ -1,8 +1,8 @@
 import { EmptyState } from "@/components/common/EmptyState";
 import { IconButton } from "@/components/common/IconButton";
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { UserPlus, Pencil } from "lucide-react";
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { UserPlus, Pencil, Clock } from "lucide-react";
 import { PageHeader } from "@/components/common/PageHeader";
 import { StatusPill } from "@/components/common/Panel";
 import { Button } from "@/components/ui/button";
@@ -97,6 +97,15 @@ export function Profissionais() {
                 ? p.serviceIds.map((id) => serviceById(id)?.name ?? "Serviço").join(", ")
                 : "Nenhum serviço vinculado"}
             </p>
+            <Link
+              to="/app/horarios"
+              search={{ profissional: p.id }}
+              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-md border px-3 text-sm"
+              aria-label={`Horários de ${p.name}`}
+            >
+              <Clock className="h-4 w-4" aria-hidden="true" />
+              Horários
+            </Link>
             {canManageCatalog && (
               <IconButton
                 icon={Pencil}

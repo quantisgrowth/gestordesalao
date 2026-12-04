@@ -101,3 +101,11 @@ O pacote white label conecta a base visual à persistência, envio de imagens, r
 [Aplicação](https://gestordesalao.lovable.app) · [Editor](https://lovable.dev/projects/618b6f41-10b3-4d41-a902-8dd355b2fca4).
 
 As alterações na branch conectada sincronizam com o editor. A versão pública depende da publicação pelo Lovable.
+
+## Horários e bloqueios por profissional
+
+O menu **Horários e bloqueios** permite configurar vários períodos de expediente por dia e ausências por intervalo ou dias inteiros. Gestores/proprietários editam; os demais perfis internos consultam. A operação usa o fuso da empresa e recusa alterações incompatíveis com reservas ativas, buffer ou atendimentos de fila em andamento.
+
+Ativar com os [SQLs 12](docs/sql/12_horarios_e_bloqueios.sql) e [13](docs/sql/13_verificar_horarios.sql) e publicar a versão no Lovable. Consulte a [entrega v0.8](docs/entrega-horarios-v0.8.md) para regras, implantação e limites. A agenda operacional completa continua na próxima etapa.
+
+O teste local `scripts/test-horarios.mjs` usa `@electric-sql/pglite`, com caminho opcional em `PGLITE_MODULE_PATH`. Cria somente fixtures efêmeras, sem conexão com o projeto hospedado.

@@ -1,5 +1,6 @@
 import {
   CalendarDays,
+  Clock,
   LayoutDashboard,
   ListOrdered,
   Scissors,
@@ -13,6 +14,7 @@ import {
 export const appNav = [
   { to: "/app", label: "Início", icon: LayoutDashboard },
   { to: "/app/agenda", label: "Agenda", icon: CalendarDays },
+  { to: "/app/horarios", label: "Horários e bloqueios", icon: Clock },
   { to: "/app/fila", label: "Fila", icon: ListOrdered },
   { to: "/app/clientes", label: "Clientes", icon: Contact },
   { to: "/app/profissionais", label: "Profissionais", icon: Users },
