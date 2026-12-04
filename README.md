@@ -45,9 +45,19 @@ A conexão administrativa disponível durante esta entrega não tem permissão n
 
 O SQL 6 não muda a estrutura das tabelas nem libera escrita direta em `customers`: adiciona funções específicas de gravação, com autorização por empresa/papel, validação, comparação de versão e salvamento transacional das habilitações. Repetições com o mesmo ID e conteúdo não criam duplicatas. Nomes, telefone, preço e duração não alteram snapshots históricos. Inativação preserva registros referenciados.
 
-O cadastro de profissional não cria nem altera seu usuário de login; contas e convites continuam separados. Slug e janela de chamada de 5 minutos não são editáveis. Telefones compartilhados são permitidos após alerta na interface; não foi criada unicidade que impeça famílias de compartilharem um número.
+O cadastro de profissional não cria nem altera seu usuário de login; contas e convites continuam separados. Identificador público e janela de chamada são editáveis após aplicar o SQL 8, preservando o isolamento por empresa. A janela aceita de 1 a 60 minutos. Alterar o identificador exige confirmação, pois muda o link público. Telefones compartilhados são permitidos após alerta na interface; não foi criada unicidade que impeça famílias de compartilharem um número.
 
 Todos os formulários mantêm a versão lida ao abrir. Se outro operador alterar o registro, a gravação é rejeitada para reabrir com dados atuais. Trocar de empresa desmonta os formulários abertos.
+
+## Edição completa das configurações
+
+Proprietários (`owner`) e gestores (`manager`) editam três seções independentes: estabelecimento, modalidades e políticas comerciais/operacionais. Recepção e profissionais consultam sem editar. Cada formulário salva apenas seus campos e verifica a versão para impedir sobrescrita concorrente.
+
+Os botões usam ícones com nome acessível e descrição: lápis para editar, disquete para salvar e X para cancelar. Durante o salvamento o botão apresenta um indicador de progresso.
+
+Para liberar identificador público e tempo de resposta à chamada, aplicar [SQL 8](docs/sql/08_configuracoes_gestor.sql) e conferir [SQL 9](docs/sql/09_verificar_configuracoes.sql). O SQL 8 mantém as políticas RLS e os vínculos existentes, altera somente a regra fixa de cinco minutos reconhecida e permite a faixa de 1 a 60. Se encontrar uma regra diferente, aborta integralmente para revisão. Os demais campos continuam compatíveis com os grants anteriores. Não se alteram permissões de plano, assinatura, status ou membros.
+
+A conexão disponível não inclui o projeto hospedado: este complemento precisa ser aplicado nele. A interface não simula sucesso se faltar permissão no banco. Testes de componente e de SQL com fixtures locais não comprovam a implantação no projeto real.
 
 ## Configuração e desenvolvimento
 

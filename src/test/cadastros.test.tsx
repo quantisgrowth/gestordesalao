@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CatalogEditor } from "@/components/common/CatalogEditor";
 import { CustomerEditor } from "@/routes/app.clientes";
-import { SettingsEditor } from "@/routes/app.configuracoes";
+import { Configuracoes, SettingsEditor } from "@/routes/app.configuracoes";
 import { Servicos } from "@/routes/app.servicos";
 import { normalizePhone, parsePriceCents } from "@/lib/record-forms";
 const state = vi.hoisted(() => ({
@@ -201,6 +201,73 @@ describe("Clientes", () => {
   });
 });
 describe("Configurações", () => {
+  it("exibe três ações por ícone e abre modalidades separadamente", () => {
+    mount(<Configuracoes />);
+    const edits = screen.getAllByRole("button", { name: /^Editar/ });
+    expect(edits).toHaveLength(3);
+    for (const button of edits) {
+      expect(button).toHaveTextContent("");
+      expect(button).toHaveAttribute("title");
+      expect(button.querySelector("svg")).not.toBeNull();
+    }
+    fireEvent.click(screen.getByRole("button", { name: "Editar modalidades" }));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByLabelText("Fila por profissional")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Intervalo entre atendimentos (min)")).not.toBeInTheDocument();
+  });
+  it("oculta a edição da configuração para perfis sem gestão", () => {
+    state.context.canManageCatalog = false;
+    mount(<Configuracoes />);
+    expect(screen.queryByRole("button", { name: /^Editar/ })).not.toBeInTheDocument();
+  });
+  it("salva modalidades sem sobrescrever políticas", async () => {
+    const saved = vi.fn();
+    mount(<SettingsEditor kind="modes" onClose={vi.fn()} onSaved={saved} />);
+    fireEvent.click(screen.getByLabelText("Página pública"));
+    fireEvent.click(screen.getByRole("button", { name: "Salvar alterações" }));
+    await waitFor(() => expect(saved).toHaveBeenCalledTimes(1));
+    expect(state.updates[0]?.payload).toEqual({
+      specific_queue_enabled: true,
+      any_available_queue_enabled: true,
+      online_booking_enabled: true,
+      public_page_enabled: true,
+      public_queue_enabled: true,
+    });
+  });
+  it("permite ajustar a janela de chamada sem enviar modalidades", async () => {
+    const saved = vi.fn();
+    mount(<SettingsEditor kind="policies" onClose={vi.fn()} onSaved={saved} />);
+    fireEvent.change(screen.getByLabelText("Tempo para responder à chamada (min)"), {
+      target: { value: "12" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Salvar alterações" }));
+    await waitFor(() => expect(saved).toHaveBeenCalledTimes(1));
+    expect(state.updates[0]?.payload).toHaveProperty("call_response_minutes", 12);
+    expect(state.updates[0]?.payload).not.toHaveProperty("online_booking_enabled");
+  });
+  it("exige confirmação antes de mudar o link e salva a empresa selecionada", async () => {
+    const saved = vi.fn();
+    mount(<SettingsEditor kind="business" onClose={vi.fn()} onSaved={saved} />);
+    fireEvent.change(screen.getByLabelText("Identificador do link público"), {
+      target: { value: "omis-barbearia" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Salvar alterações" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Confirme a alteração");
+    expect(state.updates).toHaveLength(0);
+    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(screen.getByRole("button", { name: "Salvar alterações" }));
+    await waitFor(() => expect(saved).toHaveBeenCalledTimes(1));
+    expect(state.updates[0]?.payload).toHaveProperty("slug", "omis-barbearia");
+    expect(state.updates[0]?.filters).toContainEqual(["id", "org-1"]);
+  });
+  it("rejeita escrita no editor por perfil sem gestão", () => {
+    state.context.canManageCatalog = false;
+    mount(<SettingsEditor kind="modes" onClose={vi.fn()} onSaved={vi.fn()} />);
+    fireEvent.submit(screen.getByLabelText("Página pública").closest("form")!);
+    expect(state.updates).toHaveLength(0);
+    expect(screen.getByRole("button", { name: "Salvar alterações" })).toBeDisabled();
+  });
+
   it("salva somente colunas permitidas e usa versão para detectar conflito", async () => {
     const saved = vi.fn();
     mount(<SettingsEditor kind="policies" onClose={vi.fn()} onSaved={saved} />);

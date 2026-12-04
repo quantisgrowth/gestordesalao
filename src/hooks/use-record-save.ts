@@ -31,7 +31,7 @@ export function useRecordSave() {
       void cache.invalidateQueries({
         queryKey: ["customer-history", session?.user.id, organization.id],
       });
-      void cache.invalidateQueries({ queryKey: ["public-catalog", organization.slug] });
+      void cache.invalidateQueries({ queryKey: ["public-catalog"] });
     } catch (failure) {
       setError(recordError(failure));
     } finally {
