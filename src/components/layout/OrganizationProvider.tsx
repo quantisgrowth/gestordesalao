@@ -39,10 +39,16 @@ type Value = Data & {
 };
 const Context = createContext<Value | null>(null);
 
-export function OrganizationProvider({ children }: { children: ReactNode }) {
+export function OrganizationProvider({
+  children,
+  initialOrganizationId = "",
+}: {
+  children: ReactNode;
+  initialOrganizationId?: string;
+}) {
   const { session, isAdmin } = useAuth();
   const cache = useQueryClient();
-  const [selected, setSelected] = useState("");
+  const [selected, setSelected] = useState(initialOrganizationId);
   const orgs = useQuery({
     queryKey: ["my-organizations", session?.user.id],
     queryFn: async () => {

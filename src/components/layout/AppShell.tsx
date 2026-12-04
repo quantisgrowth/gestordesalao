@@ -1,5 +1,7 @@
 import { Link, Outlet } from "@tanstack/react-router";
 import { ExternalLink, Menu, ShieldCheck } from "lucide-react";
+import { usePublishedBrand } from "@/hooks/use-published-brand";
+import { brandTheme } from "@/lib/branding";
 import { BrandThemeScope } from "@/components/brand/BrandThemeScope";
 import { Logo } from "@/components/brand/Logo";
 import {
@@ -17,11 +19,14 @@ import { OrganizationProvider, useOrganization } from "./OrganizationProvider";
 const mobileNav = appNav.filter((item) =>
   ["/app", "/app/agenda", "/app/fila", "/app/aplicativos"].includes(item.to),
 );
-export function AppShell() {
+export function AppShell({ requestedOrganizationId = "" }: { requestedOrganizationId?: string }) {
   const { session } = useAuth();
   return (
     <RequireAuth>
-      <OrganizationProvider key={session?.user.id}>
+      <OrganizationProvider
+        key={`${session?.user.id}:${requestedOrganizationId}`}
+        initialOrganizationId={requestedOrganizationId}
+      >
         <SalonBrandScope />
       </OrganizationProvider>
     </RequireAuth>
@@ -29,16 +34,28 @@ export function AppShell() {
 }
 function SalonBrandScope() {
   const { organization } = useOrganization();
+  const brand = usePublishedBrand({ organizationId: organization.id });
   return (
-    <BrandThemeScope key={organization.id} organizationId={organization.id}>
+    <BrandThemeScope
+      key={organization.id}
+      organizationId={organization.id}
+      theme={brandTheme(brand.data)}
+      identity={brand.data ?? null}
+      applyDocumentIcon
+    >
       <SalonShell />
     </BrandThemeScope>
   );
 }
 function SalonShell() {
-  const { organization, organizations, selectOrganization, canManageCustomers } = useOrganization();
+  const { organization, organizations, selectOrganization, canManageCustomers, canManageCatalog } =
+    useOrganization();
   const { isAdmin } = useAuth();
-  const visibleNav = appNav.filter((item) => item.to !== "/app/clientes" || canManageCustomers);
+  const visibleNav = appNav.filter(
+    (item) =>
+      (item.to !== "/app/clientes" || canManageCustomers) &&
+      (item.to !== "/app/marca" || canManageCatalog),
+  );
   return (
     <div className="min-h-screen bg-background md:flex">
       <aside className="sticky top-0 hidden h-dvh overflow-y-auto w-64 shrink-0 flex-col bg-sidebar p-4 text-sidebar-foreground md:flex">

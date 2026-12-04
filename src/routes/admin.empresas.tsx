@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { Plus, Search, Building2 } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Plus, Search, Building2, Palette } from "lucide-react";
 import { usePlatform } from "@/components/admin/PlatformProvider";
 import { PageHeader } from "@/components/common/PageHeader";
 import { Panel } from "@/components/common/Panel";
@@ -141,6 +141,12 @@ function Companies() {
                 <dd className="break-all">{c.id}</dd>
               </div>
             </dl>
+            <Button asChild variant="outline" className="mt-4">
+              <Link to="/admin/marcas" search={{ empresa: c.id }}>
+                <Palette aria-hidden="true" />
+                Marca e experiência
+              </Link>
+            </Button>
           </Panel>
         ))}
       </div>

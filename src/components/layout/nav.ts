@@ -7,6 +7,7 @@ import {
   Smartphone,
   Users,
   Contact,
+  Palette,
 } from "lucide-react";
 
 export const appNav = [
@@ -17,5 +18,6 @@ export const appNav = [
   { to: "/app/profissionais", label: "Profissionais", icon: Users },
   { to: "/app/servicos", label: "Serviços", icon: Scissors },
   { to: "/app/aplicativos", label: "Aplicativos", icon: Smartphone },
+  { to: "/app/marca", label: "Marca e experiência", icon: Palette },
   { to: "/app/configuracoes", label: "Configurações", icon: Settings },
 ] as const;

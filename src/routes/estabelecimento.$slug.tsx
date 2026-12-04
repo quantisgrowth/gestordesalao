@@ -1,3 +1,6 @@
+import { usePublishedBrand } from "@/hooks/use-published-brand";
+import { BrandThemeScope } from "@/components/brand/BrandThemeScope";
+import { brandTheme, isRasterData } from "@/lib/branding";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { getSupabase, supabaseConfigured } from "@/lib/supabase";
@@ -45,6 +48,7 @@ type Catalog = {
   queue: { waiting_count: number } | null;
 };
 function LivePublicPage({ slug }: { slug: string }) {
+  const brand = usePublishedBrand({ slug });
   const catalog = useQuery({
     queryKey: ["public-catalog", slug],
     enabled: typeof window !== "undefined" && supabaseConfigured,
@@ -78,54 +82,98 @@ function LivePublicPage({ slug }: { slug: string }) {
     );
   const b = catalog.data;
   return (
-    <div className="mx-auto max-w-3xl space-y-6 px-4 py-12">
-      <Logo />
-      <h1 className="text-4xl font-bold">{b.name}</h1>
-      {b.address && <p className="text-muted-foreground">{b.address}</p>}
-      {b.contact_phone && <p>{b.contact_phone}</p>}
-      {b.queue && (
+    <BrandThemeScope
+      organizationId={brand.data?.organization_id ?? `public:${slug}`}
+      theme={brandTheme(brand.data)}
+      identity={brand.data ?? null}
+      applyDocumentIcon
+    >
+      <div className="mx-auto max-w-3xl space-y-6 px-4 py-12">
+        <Logo />
+        {isRasterData(brand.data?.cover_data) && (
+          <img
+            src={brand.data.cover_data}
+            alt={`Capa de ${brand.data.display_name || b.name}`}
+            className="max-h-72 w-full rounded-[16px] object-cover"
+          />
+        )}
+        <h1 className="text-4xl font-bold">{brand.data?.display_name || b.name}</h1>
+        {brand.data?.description && (
+          <p className="whitespace-pre-wrap text-muted-foreground">{brand.data.description}</p>
+        )}
+        {b.address && <p className="text-muted-foreground">{b.address}</p>}
+        {(brand.data?.contact_phone || b.contact_phone) && (
+          <p>{brand.data?.contact_phone || b.contact_phone}</p>
+        )}
+        <div className="flex flex-wrap gap-4 text-sm">
+          {brand.data?.website && (
+            <a
+              href={brand.data.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline"
+            >
+              Site
+            </a>
+          )}
+          {brand.data?.instagram && (
+            <a
+              href={brand.data.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline"
+            >
+              Instagram
+            </a>
+          )}
+        </div>
+        {b.queue && (
+          <section className="rounded-2xl border bg-card p-5">
+            <h2 className="text-lg font-semibold">Fila presencial</h2>
+            <p className="mt-3">{b.queue.waiting_count} pessoa(s) aguardando</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Estimativa de espera indisponível. Para entrar na fila, confirme sua presença com a
+              equipe.
+            </p>
+          </section>
+        )}
         <section className="rounded-2xl border bg-card p-5">
-          <h2 className="text-lg font-semibold">Fila presencial</h2>
-          <p className="mt-3">{b.queue.waiting_count} pessoa(s) aguardando</p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Estimativa de espera indisponível. Para entrar na fila, confirme sua presença com a
-            equipe.
-          </p>
+          <h2 className="text-lg font-semibold">Serviços</h2>
+          {!b.services.length && (
+            <p className="mt-3 text-sm text-muted-foreground">Nenhum serviço publicado.</p>
+          )}
+          <ul className="mt-3 divide-y">
+            {b.services.map((s) => (
+              <li key={s.id} className="flex justify-between gap-4 py-3">
+                <div>
+                  <p>{s.name}</p>
+                  <p className="text-sm text-muted-foreground">{s.duration_minutes} min</p>
+                </div>
+                <span>{formatPrice(s.price_cents)}</span>
+              </li>
+            ))}
+          </ul>
         </section>
-      )}
-      <section className="rounded-2xl border bg-card p-5">
-        <h2 className="text-lg font-semibold">Serviços</h2>
-        {!b.services.length && (
-          <p className="mt-3 text-sm text-muted-foreground">Nenhum serviço publicado.</p>
+        <section className="rounded-2xl border bg-card p-5">
+          <h2 className="text-lg font-semibold">Equipe</h2>
+          <ul className="mt-3 space-y-2">
+            {b.professionals.map((p) => (
+              <li key={p.id}>{p.name}</li>
+            ))}
+          </ul>
+          {!b.professionals.length && (
+            <p className="mt-3 text-sm text-muted-foreground">Nenhum profissional publicado.</p>
+          )}
+        </section>
+        <p className="text-sm text-muted-foreground">
+          Para agendar, entre em contato com o estabelecimento. O agendamento pelo site ainda não
+          está disponível.
+        </p>
+        {!brand.data?.hide_platform && (
+          <p className="border-t pt-4 text-xs text-muted-foreground">Tecnologia Gestor de Salão</p>
         )}
-        <ul className="mt-3 divide-y">
-          {b.services.map((s) => (
-            <li key={s.id} className="flex justify-between gap-4 py-3">
-              <div>
-                <p>{s.name}</p>
-                <p className="text-sm text-muted-foreground">{s.duration_minutes} min</p>
-              </div>
-              <span>{formatPrice(s.price_cents)}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section className="rounded-2xl border bg-card p-5">
-        <h2 className="text-lg font-semibold">Equipe</h2>
-        <ul className="mt-3 space-y-2">
-          {b.professionals.map((p) => (
-            <li key={p.id}>{p.name}</li>
-          ))}
-        </ul>
-        {!b.professionals.length && (
-          <p className="mt-3 text-sm text-muted-foreground">Nenhum profissional publicado.</p>
-        )}
-      </section>
-      <p className="text-sm text-muted-foreground">
-        Para agendar, entre em contato com o estabelecimento. O agendamento pelo site ainda não está
-        disponível.
-      </p>
-    </div>
+      </div>
+    </BrandThemeScope>
   );
 }
 function DemoPublicPage() {

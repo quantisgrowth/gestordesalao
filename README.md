@@ -8,6 +8,9 @@ Gestão para barbearias e salões, com autenticação por e-mail e senha e consu
 - `/login`: entrada dos gestores/equipes, sempre direcionada a `/app`, com login real, botão mostrar/ocultar senha e recuperação por e-mail com Supabase Auth. O papel administrativo é verificado por `gs_is_platform_admin`.
 - `/redefinir-senha`: nova senha e confirmação após abrir o link recebido por e-mail.
 - `/admin` e `/admin/empresas`: área restrita ao administrador da plataforma, listagem real e criação transacional por `gs_create_organization`.
+- `/admin/marcas`: ADMIN de identidade por empresa, rascunho, publicação e recursos por plano (SQL 10).
+- `/app/marca`: personalização pelo proprietário/gestor quando liberada.
+- `/entrar/:slug`: login com marca publicada e verificação de vínculo com a empresa.
 - `/app`: empresas ativas vinculadas ao usuário; troca explícita quando houver mais de um vínculo.
 - `/app/clientes`: busca paginada, cadastro, edição e histórico básico para proprietário, gestor e recepção.
 - `/app/profissionais` e `/app/servicos`: cadastro, edição, inativação e habilitações, restritos ao proprietário/gestor.
@@ -91,7 +94,7 @@ O padrão visual usa Source Serif 4 nos títulos e Archivo nos textos/controles,
 
 A base de temas (`brand-theme.ts` e `BrandThemeScope`) valida cores/fontes permitidas e aplica estilos dentro da empresa selecionada. Diálogos e os demais portais compartilhados recebem o contexto. Ela não grava em `documentElement` ou `localStorage` e descarta configuração de outra empresa. O ADMIN e os acessos genéricos continuam no tema padrão.
 
-Esta entrega prepara o mecanismo visual: persistência, upload de marca, permissões por plano, rascunho/publicação, domínio e personalização no ADMIN ainda pertencem ao pacote white label. Nenhum formulário apresenta salvamento fictício.
+O pacote white label conecta a base visual à persistência, envio de imagens, recursos por plano, liberação ao gestor, rascunho/publicação e histórico. Consulte a [entrega v0.7](docs/entrega-white-label-v0.7.md) e aplique os [SQLs 10](docs/sql/10_white_label.sql) e [11](docs/sql/11_verificar_white_label.sql) para ativar. Sem o complemento, o editor explica a ativação pendente e as telas existentes mantêm a identidade padrão. Domínio próprio e aplicativos seguem em etapa futura.
 
 ## Lovable
 

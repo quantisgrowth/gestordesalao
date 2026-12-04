@@ -1,5 +1,12 @@
 import { Link, Outlet } from "@tanstack/react-router";
-import { Building2, LayoutDashboard, Smartphone, ArrowLeft, ShieldCheck } from "lucide-react";
+import {
+  Building2,
+  LayoutDashboard,
+  Smartphone,
+  Palette,
+  ArrowLeft,
+  ShieldCheck,
+} from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { PlatformProvider } from "./PlatformProvider";
 import { RequireAuth, SignOutButton } from "@/components/auth/AuthProvider";
@@ -7,6 +14,7 @@ import { RequireAuth, SignOutButton } from "@/components/auth/AuthProvider";
 const items = [
   { to: "/admin", label: "Visão geral", icon: LayoutDashboard },
   { to: "/admin/empresas", label: "Empresas e acessos", icon: Building2 },
+  { to: "/admin/marcas", label: "Marca e experiência", icon: Palette },
   { to: "/aplicativos", label: "Aplicativos", icon: Smartphone },
 ] as const;
 export function PlatformShell() {

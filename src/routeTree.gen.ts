@@ -17,6 +17,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminEmpresasRouteImport } from './routes/admin.empresas'
+import { Route as AdminMarcasRouteImport } from './routes/admin.marcas'
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppAgendaRouteImport } from './routes/app.agenda'
@@ -24,8 +25,10 @@ import { Route as AppAplicativosRouteImport } from './routes/app.aplicativos'
 import { Route as AppClientesRouteImport } from './routes/app.clientes'
 import { Route as AppConfiguracoesRouteImport } from './routes/app.configuracoes'
 import { Route as AppFilaRouteImport } from './routes/app.fila'
+import { Route as AppMarcaRouteImport } from './routes/app.marca'
 import { Route as AppProfissionaisRouteImport } from './routes/app.profissionais'
 import { Route as AppServicosRouteImport } from './routes/app.servicos'
+import { Route as EntrarSlugRouteImport } from './routes/entrar.$slug'
 import { Route as EstabelecimentoSlugRouteImport } from './routes/estabelecimento.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -68,6 +71,11 @@ const AdminEmpresasRoute = AdminEmpresasRouteImport.update({
   path: '/empresas',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminMarcasRoute = AdminMarcasRouteImport.update({
+  id: '/marcas',
+  path: '/marcas',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/admin_/login',
   path: '/admin/login',
@@ -103,6 +111,11 @@ const AppFilaRoute = AppFilaRouteImport.update({
   path: '/fila',
   getParentRoute: () => AppRoute,
 } as any)
+const AppMarcaRoute = AppMarcaRouteImport.update({
+  id: '/marca',
+  path: '/marca',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppProfissionaisRoute = AppProfissionaisRouteImport.update({
   id: '/profissionais',
   path: '/profissionais',
@@ -112,6 +125,11 @@ const AppServicosRoute = AppServicosRouteImport.update({
   id: '/servicos',
   path: '/servicos',
   getParentRoute: () => AppRoute,
+} as any)
+const EntrarSlugRoute = EntrarSlugRouteImport.update({
+  id: '/entrar/$slug',
+  path: '/entrar/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const EstabelecimentoSlugRoute = EstabelecimentoSlugRouteImport.update({
   id: '/estabelecimento/$slug',
@@ -127,14 +145,17 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/admin/empresas': typeof AdminEmpresasRoute
+  '/admin/marcas': typeof AdminMarcasRoute
   '/admin/login': typeof AdminLoginRoute
   '/app/agenda': typeof AppAgendaRoute
   '/app/aplicativos': typeof AppAplicativosRoute
   '/app/clientes': typeof AppClientesRoute
   '/app/configuracoes': typeof AppConfiguracoesRoute
   '/app/fila': typeof AppFilaRoute
+  '/app/marca': typeof AppMarcaRoute
   '/app/profissionais': typeof AppProfissionaisRoute
   '/app/servicos': typeof AppServicosRoute
+  '/entrar/$slug': typeof EntrarSlugRoute
   '/estabelecimento/$slug': typeof EstabelecimentoSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
@@ -145,14 +166,17 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/admin/empresas': typeof AdminEmpresasRoute
+  '/admin/marcas': typeof AdminMarcasRoute
   '/admin/login': typeof AdminLoginRoute
   '/app/agenda': typeof AppAgendaRoute
   '/app/aplicativos': typeof AppAplicativosRoute
   '/app/clientes': typeof AppClientesRoute
   '/app/configuracoes': typeof AppConfiguracoesRoute
   '/app/fila': typeof AppFilaRoute
+  '/app/marca': typeof AppMarcaRoute
   '/app/profissionais': typeof AppProfissionaisRoute
   '/app/servicos': typeof AppServicosRoute
+  '/entrar/$slug': typeof EntrarSlugRoute
   '/estabelecimento/$slug': typeof EstabelecimentoSlugRoute
   '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
@@ -166,14 +190,17 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/admin/empresas': typeof AdminEmpresasRoute
+  '/admin/marcas': typeof AdminMarcasRoute
   '/admin_/login': typeof AdminLoginRoute
   '/app/agenda': typeof AppAgendaRoute
   '/app/aplicativos': typeof AppAplicativosRoute
   '/app/clientes': typeof AppClientesRoute
   '/app/configuracoes': typeof AppConfiguracoesRoute
   '/app/fila': typeof AppFilaRoute
+  '/app/marca': typeof AppMarcaRoute
   '/app/profissionais': typeof AppProfissionaisRoute
   '/app/servicos': typeof AppServicosRoute
+  '/entrar/$slug': typeof EntrarSlugRoute
   '/estabelecimento/$slug': typeof EstabelecimentoSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
@@ -188,14 +215,17 @@ export interface FileRouteTypes {
     | '/login'
     | '/redefinir-senha'
     | '/admin/empresas'
+    | '/admin/marcas'
     | '/admin/login'
     | '/app/agenda'
     | '/app/aplicativos'
     | '/app/clientes'
     | '/app/configuracoes'
     | '/app/fila'
+    | '/app/marca'
     | '/app/profissionais'
     | '/app/servicos'
+    | '/entrar/$slug'
     | '/estabelecimento/$slug'
     | '/admin/'
     | '/app/'
@@ -206,14 +236,17 @@ export interface FileRouteTypes {
     | '/login'
     | '/redefinir-senha'
     | '/admin/empresas'
+    | '/admin/marcas'
     | '/admin/login'
     | '/app/agenda'
     | '/app/aplicativos'
     | '/app/clientes'
     | '/app/configuracoes'
     | '/app/fila'
+    | '/app/marca'
     | '/app/profissionais'
     | '/app/servicos'
+    | '/entrar/$slug'
     | '/estabelecimento/$slug'
     | '/admin'
     | '/app'
@@ -226,14 +259,17 @@ export interface FileRouteTypes {
     | '/login'
     | '/redefinir-senha'
     | '/admin/empresas'
+    | '/admin/marcas'
     | '/admin_/login'
     | '/app/agenda'
     | '/app/aplicativos'
     | '/app/clientes'
     | '/app/configuracoes'
     | '/app/fila'
+    | '/app/marca'
     | '/app/profissionais'
     | '/app/servicos'
+    | '/entrar/$slug'
     | '/estabelecimento/$slug'
     | '/admin/'
     | '/app/'
@@ -247,6 +283,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   RedefinirSenhaRoute: typeof RedefinirSenhaRoute
   AdminLoginRoute: typeof AdminLoginRoute
+  EntrarSlugRoute: typeof EntrarSlugRoute
   EstabelecimentoSlugRoute: typeof EstabelecimentoSlugRoute
 }
 
@@ -308,6 +345,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminEmpresasRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/marcas': {
+      id: '/admin/marcas'
+      path: '/marcas'
+      fullPath: '/admin/marcas'
+      preLoaderRoute: typeof AdminMarcasRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin_/login': {
       id: '/admin_/login'
       path: '/admin/login'
@@ -357,6 +401,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppFilaRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/marca': {
+      id: '/app/marca'
+      path: '/marca'
+      fullPath: '/app/marca'
+      preLoaderRoute: typeof AppMarcaRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/profissionais': {
       id: '/app/profissionais'
       path: '/profissionais'
@@ -371,6 +422,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppServicosRouteImport
       parentRoute: typeof AppRoute
     }
+    '/entrar/$slug': {
+      id: '/entrar/$slug'
+      path: '/entrar/$slug'
+      fullPath: '/entrar/$slug'
+      preLoaderRoute: typeof EntrarSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/estabelecimento/$slug': {
       id: '/estabelecimento/$slug'
       path: '/estabelecimento/$slug'
@@ -383,11 +441,13 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteChildren {
   AdminEmpresasRoute: typeof AdminEmpresasRoute
+  AdminMarcasRoute: typeof AdminMarcasRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminEmpresasRoute: AdminEmpresasRoute,
+  AdminMarcasRoute: AdminMarcasRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 
@@ -399,6 +459,7 @@ interface AppRouteChildren {
   AppClientesRoute: typeof AppClientesRoute
   AppConfiguracoesRoute: typeof AppConfiguracoesRoute
   AppFilaRoute: typeof AppFilaRoute
+  AppMarcaRoute: typeof AppMarcaRoute
   AppProfissionaisRoute: typeof AppProfissionaisRoute
   AppServicosRoute: typeof AppServicosRoute
   AppIndexRoute: typeof AppIndexRoute
@@ -410,6 +471,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppClientesRoute: AppClientesRoute,
   AppConfiguracoesRoute: AppConfiguracoesRoute,
   AppFilaRoute: AppFilaRoute,
+  AppMarcaRoute: AppMarcaRoute,
   AppProfissionaisRoute: AppProfissionaisRoute,
   AppServicosRoute: AppServicosRoute,
   AppIndexRoute: AppIndexRoute,
@@ -425,6 +487,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   RedefinirSenhaRoute: RedefinirSenhaRoute,
   AdminLoginRoute: AdminLoginRoute,
+  EntrarSlugRoute: EntrarSlugRoute,
   EstabelecimentoSlugRoute: EstabelecimentoSlugRoute,
 }
 export const routeTree = rootRouteImport

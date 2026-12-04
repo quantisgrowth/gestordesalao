@@ -1,3 +1,5 @@
+import { useQuery } from "@tanstack/react-query";
+import { useBrandIdentity } from "@/components/brand/BrandThemeScope";
 import { Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Navigate } from "@tanstack/react-router";
@@ -10,8 +12,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/brand/Logo";
 
-export function LoginScreen({ admin = false }: { admin?: boolean }) {
+export function LoginScreen({
+  admin = false,
+  organizationId,
+}: {
+  admin?: boolean;
+  organizationId?: string;
+}) {
   const auth = useAuth();
+  const identity = useBrandIdentity();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [pending, setPending] = useState(false);
@@ -41,7 +50,12 @@ export function LoginScreen({ admin = false }: { admin?: boolean }) {
     }
   }
   if (auth.ready && auth.session && !auth.accessLoading && !auth.accessError)
-    if (!admin || auth.isAdmin) return <Navigate to={admin ? "/admin" : "/app"} replace />;
+    if (!admin || auth.isAdmin)
+      return organizationId ? (
+        <BrandedDestination organizationId={organizationId} />
+      ) : (
+        <Navigate to={admin ? "/admin" : "/app"} replace />
+      );
   const denied =
     admin &&
     auth.ready &&
@@ -70,7 +84,9 @@ export function LoginScreen({ admin = false }: { admin?: boolean }) {
             </>
           )}
         </h2>
-        <p className="text-sm opacity-60">© Gestor de Salão</p>
+        <p className="text-sm opacity-60">
+          © {identity?.display_name || identity?.company_name || "Gestor de Salão"}
+        </p>
       </div>
       <div className="flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-sm">
@@ -164,4 +180,47 @@ export function LoginScreen({ admin = false }: { admin?: boolean }) {
       </div>
     </div>
   );
+}
+
+function BrandedDestination({ organizationId }: { organizationId: string }) {
+  const { session } = useAuth();
+  const membership = useQuery({
+    queryKey: ["entry-membership", session?.user.id, organizationId],
+    queryFn: async () => {
+      const { data, error } = await getSupabase()
+        .from("memberships")
+        .select("organization_id")
+        .eq("organization_id", organizationId)
+        .eq("user_id", session!.user.id)
+        .eq("active", true);
+      if (error) throw error;
+      return !!data.length;
+    },
+    retry: false,
+  });
+  if (membership.isPending)
+    return (
+      <p role="status" className="p-8">
+        Verificando vínculo com o estabelecimento…
+      </p>
+    );
+  if (membership.isError)
+    return (
+      <div role="alert" className="space-y-4 p-8">
+        <p>Não foi possível verificar seu vínculo.</p>
+        <Button onClick={() => void membership.refetch()}>Tentar novamente</Button>
+        <SignOutButton />
+      </div>
+    );
+  if (!membership.data)
+    return (
+      <div role="alert" className="space-y-4 p-8">
+        <p>Esta conta não possui vínculo ativo com este estabelecimento.</p>
+        <a href="/login" className="underline">
+          Entrar no meu estabelecimento
+        </a>
+        <SignOutButton />
+      </div>
+    );
+  return <Navigate to="/app" search={{ empresa: organizationId }} replace />;
 }
