@@ -9,7 +9,7 @@ const state = vi.hoisted(() => ({
 }));
 vi.mock("@tanstack/react-router", () => ({
   Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
-  Navigate: () => <p>Ir para login</p>,
+  Navigate: ({ to }: { to: string }) => <p>Ir para login: {to}</p>,
 }));
 vi.mock("@/lib/supabase", () => ({
   supabaseConfigured: true,
@@ -47,7 +47,7 @@ function mount() {
 describe("Acesso administrativo", () => {
   it("redireciona visitantes sem exibir conteúdo privado", async () => {
     mount();
-    expect(await screen.findByText("Ir para login")).toBeInTheDocument();
+    expect(await screen.findByText("Ir para login: /admin/login")).toBeInTheDocument();
     expect(screen.queryByText("Conteúdo administrativo")).not.toBeInTheDocument();
   });
   it("bloqueia usuário autenticado sem papel de administrador", async () => {
@@ -63,7 +63,9 @@ describe("Acesso administrativo", () => {
     expect(await screen.findByText("Conteúdo administrativo")).toBeInTheDocument();
     client.setQueryData(["private-data", "user-1"], "dados privados");
     act(() => state.callback?.("SIGNED_OUT", null));
-    await waitFor(() => expect(screen.getByText("Ir para login")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByText("Ir para login: /admin/login")).toBeInTheDocument(),
+    );
     expect(client.getQueryData(["private-data", "user-1"])).toBeUndefined();
     expect(screen.queryByText("Conteúdo administrativo")).not.toBeInTheDocument();
   });

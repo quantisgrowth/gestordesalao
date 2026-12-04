@@ -74,8 +74,11 @@ export function ResetPassword() {
               Senha atualizada com sucesso. Você já pode entrar com sua nova senha.
             </p>
             <Button asChild className="w-full">
-              <Link to="/login">Voltar ao login</Link>
+              <Link to="/login">Entrar no salão</Link>
             </Button>
+            <Link to="/admin/login" className="block text-sm underline">
+              Entrar como administrador da plataforma
+            </Link>
           </>
         ) : !supabaseConfigured ? (
           <p role="alert">A conexão com o Supabase ainda não foi configurada.</p>

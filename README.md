@@ -4,7 +4,8 @@ Gestão para barbearias e salões, com autenticação por e-mail e senha e consu
 
 ## Acessos
 
-- `/login`: login real, botão mostrar/ocultar senha e recuperação por e-mail com Supabase Auth. O papel administrativo é verificado por `gs_is_platform_admin`.
+- `/admin/login`: entrada exclusiva dos administradores da plataforma; exige permissão administrativa.
+- `/login`: entrada dos gestores/equipes, sempre direcionada a `/app`, com login real, botão mostrar/ocultar senha e recuperação por e-mail com Supabase Auth. O papel administrativo é verificado por `gs_is_platform_admin`.
 - `/redefinir-senha`: nova senha e confirmação após abrir o link recebido por e-mail.
 - `/admin` e `/admin/empresas`: área restrita ao administrador da plataforma, listagem real e criação transacional por `gs_create_organization`.
 - `/app`: empresas ativas vinculadas ao usuário; troca explícita quando houver mais de um vínculo.

@@ -17,6 +17,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminEmpresasRouteImport } from './routes/admin.empresas'
+import { Route as AdminLoginRouteImport } from './routes/admin_.login'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppAgendaRouteImport } from './routes/app.agenda'
 import { Route as AppAplicativosRouteImport } from './routes/app.aplicativos'
@@ -66,6 +67,11 @@ const AdminEmpresasRoute = AdminEmpresasRouteImport.update({
   id: '/empresas',
   path: '/empresas',
   getParentRoute: () => AdminRoute,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin_/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
@@ -121,6 +127,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/admin/empresas': typeof AdminEmpresasRoute
+  '/admin/login': typeof AdminLoginRoute
   '/app/agenda': typeof AppAgendaRoute
   '/app/aplicativos': typeof AppAplicativosRoute
   '/app/clientes': typeof AppClientesRoute
@@ -138,6 +145,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/admin/empresas': typeof AdminEmpresasRoute
+  '/admin/login': typeof AdminLoginRoute
   '/app/agenda': typeof AppAgendaRoute
   '/app/aplicativos': typeof AppAplicativosRoute
   '/app/clientes': typeof AppClientesRoute
@@ -158,6 +166,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/admin/empresas': typeof AdminEmpresasRoute
+  '/admin_/login': typeof AdminLoginRoute
   '/app/agenda': typeof AppAgendaRoute
   '/app/aplicativos': typeof AppAplicativosRoute
   '/app/clientes': typeof AppClientesRoute
@@ -179,6 +188,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/redefinir-senha'
     | '/admin/empresas'
+    | '/admin/login'
     | '/app/agenda'
     | '/app/aplicativos'
     | '/app/clientes'
@@ -196,6 +206,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/redefinir-senha'
     | '/admin/empresas'
+    | '/admin/login'
     | '/app/agenda'
     | '/app/aplicativos'
     | '/app/clientes'
@@ -215,6 +226,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/redefinir-senha'
     | '/admin/empresas'
+    | '/admin_/login'
     | '/app/agenda'
     | '/app/aplicativos'
     | '/app/clientes'
@@ -234,6 +246,7 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   LoginRoute: typeof LoginRoute
   RedefinirSenhaRoute: typeof RedefinirSenhaRoute
+  AdminLoginRoute: typeof AdminLoginRoute
   EstabelecimentoSlugRoute: typeof EstabelecimentoSlugRoute
 }
 
@@ -294,6 +307,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/empresas'
       preLoaderRoute: typeof AdminEmpresasRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/admin_/login': {
+      id: '/admin_/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/app/': {
       id: '/app/'
@@ -404,6 +424,7 @@ const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   LoginRoute: LoginRoute,
   RedefinirSenhaRoute: RedefinirSenhaRoute,
+  AdminLoginRoute: AdminLoginRoute,
   EstabelecimentoSlugRoute: EstabelecimentoSlugRoute,
 }
 export const routeTree = rootRouteImport

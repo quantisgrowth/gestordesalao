@@ -108,11 +108,11 @@ export function RequireAuth({ admin = false, children }: { admin?: boolean; chil
     return (
       <AccessMessage title="Conexão pendente">
         <p>Configure a conexão com o Supabase para acessar os dados da sua empresa.</p>
-        <Link to="/login">Voltar ao login</Link>
+        <Link to={admin ? "/admin/login" : "/login"}>Voltar ao login</Link>
       </AccessMessage>
     );
   if (!auth.ready) return <AccessMessage title="Verificando acesso…" />;
-  if (!auth.session) return <Navigate to="/login" replace />;
+  if (!auth.session) return <Navigate to={admin ? "/admin/login" : "/login"} replace />;
   if (auth.accessLoading) return <AccessMessage title="Verificando permissões…" />;
   if (auth.accessError)
     return (
